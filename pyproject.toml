@@ -1,0 +1,31 @@
+[project]
+name = "services-owners"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Your Name",email = "you@example.com"}
+]
+requires-python = ">=3.13,<4.0"
+dependencies = [
+    "adoption-agency-common (>=6,<7)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[[tool.poetry.source]]
+name = "azure"
+url = "https://pkgs.dev.azure.com/adrianhawkinsportfolio/adrian-hawkins-portfolio/_packaging/adoption-agency/pypi/simple/"
+priority = "primary"
+
+[tool.poetry.dependencies]
+adoption-agency-common = {source = "azure"}
+
+[tool.poetry]
+packages = [{ include = "owner_service", from = "src" }]
+
+[tool.poetry.scripts]
+owner-service = "owner_service.owner_http_service:main"
+owner-node = "owner_service.owner_node:main"
