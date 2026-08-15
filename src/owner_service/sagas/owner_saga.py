@@ -30,7 +30,7 @@ class OwnerSaga(SagaBase):
             owner = result.scalar_one()
             await session.commit()
 
-            resp_msg = OwnerResponse(owner=OwnerModel.model_validate(owner))
+            resp_msg = OwnerResponse(owner=OwnerModel.model_validate(owner), headers=msg.headers)
             await self.send_message(resp_msg)
 
     @handle(GetOwnerDetailsByEmailAddress)
@@ -45,7 +45,7 @@ class OwnerSaga(SagaBase):
             result = await session.execute(stmt)
             owner = result.unique().scalar_one_or_none()
 
-            resp_msg = OwnerResponse(owner=OwnerModel.model_validate(owner))
+            resp_msg = OwnerResponse(owner=OwnerModel.model_validate(owner), headers=msg.headers)
             await self.send_message(resp_msg)
 
     @handle(GetAllOwners)
@@ -55,7 +55,7 @@ class OwnerSaga(SagaBase):
             result = await session.execute(stmt)
             owners = result.scalars().all()
 
-            resp_msg = GetAllOwnersResponse(owners=[OwnerModel.model_validate(owner) for owner in owners])
+            resp_msg = GetAllOwnersResponse(owners=[OwnerModel.model_validate(owner) for owner in owners], headers=msg.headers)
             await self.send_message(resp_msg)
 
     @handle(GetAllOwnersIn)
